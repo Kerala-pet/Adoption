@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Reference scriptURL from settings or define it directly here
     // Change this to match your deployed Google Web App URL exactly
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbyZzqrZq5CtDDeCLO3fNmual5DMUSKDupgxSxPQxm3fQkE-vKfws5fJrQdhsSVoXGJi/exec';
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbx058o1iQdu8metBU-AWjhN76y2CS7qdjfk0i9u9Zx0WD0khdMQX5omuXABcsx880QI/exec';
 
     // DOM Elements
     const totalCountEl = document.getElementById('totalCount');

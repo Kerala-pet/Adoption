@@ -31,102 +31,178 @@
             <p>Find your new best friend today. Fill out the form below and we'll get in touch!</p>
         </header>
 
-        <form id="adoptionForm" class="adoption-form">
-
-            <div class="form-group">
-                <label for="name">Full Name <span class="required">*</span></label>
-                <div class="input-wrapper">
-                    <i class="fa-regular fa-user input-icon"></i>
-                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+        <div id="formFlowContainer">
+            <!-- Step 1: Name and Instagram Check -->
+            <div id="stepNameInsta" class="flow-step">
+                <div class="form-group">
+                    <label for="flowName">Full Name <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user input-icon"></i>
+                        <input type="text" id="flowName" placeholder="John Doe" required>
+                    </div>
+                </div>
+                <div class="form-group mb-1">
+                    <label>Do you have an Instagram account?</label>
+                </div>
+                <div class="flow-actions">
+                    <button type="button" class="btn-outline" id="btnInstaNo">No</button>
+                    <button type="button" class="btn-primary" id="btnInstaYes">Yes</button>
+                </div>
+                <div id="flowNameError" class="status-message error hidden mt-2"
+                    style="margin-top: 1rem; padding: 0.5rem; font-size: 0.9rem;">
+                    Please enter your Full Name.
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="place">Place <span class="required">*</span></label>
-                <div class="input-wrapper">
-                    <i class="fa-solid fa-location-dot input-icon"></i>
-                    <input type="text" id="place" name="place" placeholder="City, District" required>
+            <!-- Step 1b: Instagram Follow Prompt (Shown if Insta Yes) -->
+            <div id="stepInstaFollow" class="flow-step hidden" style="text-align: center;">
+                <div class="modal-icon" style="background-color: rgba(225, 48, 108, 0.1); color: #E1306C;">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <h3 style="margin-bottom: 1rem;">Please follow our Instagram page</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Stay updated with our
+                    latest furry friends and adoption stories!</p>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <a href="https://www.instagram.com/exotic_pet_adoption?igsh=M2cyMjlvMWx6Nmx2" target="_blank"
+                        class="instagram-follow-btn">
+                        <i class="fa-brands fa-instagram"></i> Follow on Instagram
+                    </a>
+                    <button type="button" class="btn-outline w-100" id="btnInstaFollowDone">I have followed,
+                        Next</button>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="contact">Contact Number <span class="required">*</span></label>
-                <div class="input-wrapper">
-                    <i class="fa-solid fa-phone input-icon"></i>
-                    <input type="tel" id="contact" name="contact" placeholder="+91 9876543210" required>
+            <!-- Step 2: Contact Saved Check -->
+            <div id="stepContactCheck" class="flow-step hidden">
+                <h3 style="margin-bottom: 1.5rem; text-align: center;">Have you saved our Contact Number?</h3>
+                <div class="flow-actions">
+                    <button type="button" class="btn-outline" id="btnContactNo">No</button>
+                    <button type="button" class="btn-primary" id="btnContactYes">Yes</button>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label>Location Area <span class="required">*</span></label>
-                <div class="radio-group">
-                    <label class="radio-card">
-                        <input type="radio" name="state" value="Kerala" required>
-                        <span class="card-content">
-                            <span class="custom-radio"></span>
-                            Kerala
-                        </span>
-                    </label>
-                    <label class="radio-card">
-                        <input type="radio" name="state" value="Other State" required>
-                        <span class="card-content">
-                            <span class="custom-radio"></span>
-                            Other State
-                        </span>
-                    </label>
+            <!-- Step 2b: Save Contact Prompt (Shown if Contact No) -->
+            <div id="stepSaveContact" class="flow-step hidden" style="text-align: center;">
+                <div class="modal-icon" style="background-color: rgba(88, 166, 255, 0.1); color: var(--primary-color);">
+                    <i class="fa-solid fa-address-book"></i>
+                </div>
+                <h3 style="margin-bottom: 0.5rem;">Please save our number</h3>
+                <p
+                    style="color: var(--primary-color); font-size: 1.8rem; font-weight: bold; font-family: monospace; letter-spacing: 2px; margin: 1rem 0;">
+                    917994219772</p>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Tap the button below to
+                    add us to your contacts.</p>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <a href="tel:+917994219772" class="btn-primary w-100"
+                        style="text-decoration: none; justify-content: center;">
+                        <i class="fa-solid fa-phone"></i> Save Contact
+                    </a>
+                    <button type="button" class="btn-outline w-100" id="btnContactSavedDone">I have saved it,
+                        Next</button>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label>Interested Pets <span class="required">*</span> <span>(Select multiple)</span></label>
-                <div class="checkbox-group">
-                    <label class="checkbox-card">
-                        <input type="checkbox" name="pets" value="Cat">
-                        <span class="card-content">
-                            <i class="fa-solid fa-cat pet-icon"></i>
-                            <span class="custom-checkbox"></span>
-                            Cat
-                        </span>
-                    </label>
-                    <label class="checkbox-card">
-                        <input type="checkbox" name="pets" value="Kitten">
-                        <span class="card-content">
-                            <i class="fa-solid fa-cat pet-icon kitten"></i>
-                            <span class="custom-checkbox"></span>
-                            Kitten
-                        </span>
-                    </label>
-                    <label class="checkbox-card">
-                        <input type="checkbox" name="pets" value="Dog">
-                        <span class="card-content">
-                            <i class="fa-solid fa-dog pet-icon"></i>
-                            <span class="custom-checkbox"></span>
-                            Dog
-                        </span>
-                    </label>
-                    <label class="checkbox-card">
-                        <input type="checkbox" name="pets" value="Puppy">
-                        <span class="card-content">
-                            <i class="fa-solid fa-dog pet-icon puppy"></i>
-                            <span class="custom-checkbox"></span>
-                            Puppy
-                        </span>
-                    </label>
-                </div>
-                <!-- Hidden input to collect array of pets for Google Sheets -->
-                <input type="hidden" name="interested_pets" id="interested_pets" value="">
-            </div>
+            <!-- Main Form Wrapper -->
+            <div id="mainFormWrapper" class="hidden">
+                <form id="adoptionForm" class="adoption-form">
 
-            <button type="submit" id="submitBtn" class="submit-btn">
-                <span class="btn-text">Submit Application</span>
-                <i class="fa-solid fa-paper-plane btn-icon"></i>
-                <span class="loader hidden"></span>
-            </button>
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                    </div>
 
-            <div id="statusMessage" class="status-message hidden">
-                <!-- Success or error message will appear here -->
+                    <div class="form-group">
+                        <label for="place">Place <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-location-dot input-icon"></i>
+                            <input type="text" id="place" name="place" placeholder="City, District" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact">Contact Number <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input type="tel" id="contact" name="contact" placeholder="+91 9876543210" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location Area <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="state" value="Kerala" required>
+                                <span class="card-content">
+                                    <span class="custom-radio"></span>
+                                    Kerala
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="state" value="Other State" required>
+                                <span class="card-content">
+                                    <span class="custom-radio"></span>
+                                    Other State
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Interested Pets <span class="required">*</span> <span>(Select multiple)</span></label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="pets" value="Cat">
+                                <span class="card-content">
+                                    <i class="fa-solid fa-cat pet-icon"></i>
+                                    <span class="custom-checkbox"></span>
+                                    Cat
+                                </span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="pets" value="Kitten">
+                                <span class="card-content">
+                                    <i class="fa-solid fa-cat pet-icon kitten"></i>
+                                    <span class="custom-checkbox"></span>
+                                    Kitten
+                                </span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="pets" value="Dog">
+                                <span class="card-content">
+                                    <i class="fa-solid fa-dog pet-icon"></i>
+                                    <span class="custom-checkbox"></span>
+                                    Dog
+                                </span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="pets" value="Puppy">
+                                <span class="card-content">
+                                    <i class="fa-solid fa-dog pet-icon puppy"></i>
+                                    <span class="custom-checkbox"></span>
+                                    Puppy
+                                </span>
+                            </label>
+                        </div>
+                        <!-- Hidden input to collect array of pets for Google Sheets -->
+                        <input type="hidden" name="interested_pets" id="interested_pets" value="">
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        <span class="btn-text">Submit Application</span>
+                        <i class="fa-solid fa-paper-plane btn-icon"></i>
+                        <span class="loader hidden"></span>
+                    </button>
+
+                    <div id="statusMessage" class="status-message hidden">
+                        <!-- Success or error message will appear here -->
+                    </div>
+                </form>
+                <!-- End Main Form Wrapper -->
             </div>
-        </form>
+        </div>
 
         <footer class="footer">
             <p>Follow us on our social media</p>
@@ -146,11 +222,10 @@
                 <i class="fa-brands fa-whatsapp"></i>
             </div>
             <h3>Application Received!</h3>
-            <p>Your details have been saved securely. Please chat with our team on WhatsApp to proceed with your
-                adoption.</p>
+            <p>Your details have been saved securely. Please join our free Pet Adoption WhatsApp group to proceed.</p>
             <div class="modal-actions">
                 <button id="waJoinBtn" class="modal-btn success">
-                    <i class="fa-brands fa-whatsapp"></i> Chat with Team
+                    <i class="fa-brands fa-whatsapp"></i> Join WhatsApp Group
                 </button>
             </div>
         </div>

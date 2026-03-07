@@ -8,11 +8,88 @@ document.addEventListener('DOMContentLoaded', () => {
     const interestedPetsInput = document.getElementById('interested_pets');
 
     // Google Apps Script Web App URL
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbyZzqrZq5CtDDeCLO3fNmual5DMUSKDupgxSxPQxm3fQkE-vKfws5fJrQdhsSVoXGJi/exec';
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbx058o1iQdu8metBU-AWjhN76y2CS7qdjfk0i9u9Zx0WD0khdMQX5omuXABcsx880QI/exec';
 
     // Elements for WhatsApp Modal
     const waModal = document.getElementById('waModal');
     const waJoinBtn = document.getElementById('waJoinBtn');
+
+    // --- Multi-Step Form Flow Elements ---
+    const formFlowContainer = document.getElementById('formFlowContainer');
+    const mainFormWrapper = document.getElementById('mainFormWrapper');
+
+    // Steps
+    const stepNameInsta = document.getElementById('stepNameInsta');
+    const stepInstaFollow = document.getElementById('stepInstaFollow');
+    const stepContactCheck = document.getElementById('stepContactCheck');
+    const stepSaveContact = document.getElementById('stepSaveContact');
+
+    // Inputs & Errors
+    const flowNameInput = document.getElementById('flowName');
+    const flowNameError = document.getElementById('flowNameError');
+    const mainNameInput = document.getElementById('name');
+
+    // Buttons
+    const btnInstaYes = document.getElementById('btnInstaYes');
+    const btnInstaNo = document.getElementById('btnInstaNo');
+    const btnInstaFollowDone = document.getElementById('btnInstaFollowDone');
+
+    const btnContactYes = document.getElementById('btnContactYes');
+    const btnContactNo = document.getElementById('btnContactNo');
+    const btnContactSavedDone = document.getElementById('btnContactSavedDone');
+
+    // --- Flow Logic ---
+
+    // Utility to switch steps
+    function showStep(hideStepEl, showStepEl) {
+        hideStepEl.classList.add('hidden');
+        showStepEl.classList.remove('hidden');
+    }
+
+    // Validate Name before proceeding
+    function isNameValid() {
+        if (!flowNameInput.value.trim()) {
+            flowNameError.classList.remove('hidden');
+            return false;
+        }
+        flowNameError.classList.add('hidden');
+        // Transfer name to main form
+        mainNameInput.value = flowNameInput.value.trim();
+        return true;
+    }
+
+    // Step 1: Insta Yes
+    btnInstaYes.addEventListener('click', () => {
+        if (!isNameValid()) return;
+        showStep(stepNameInsta, stepInstaFollow);
+    });
+
+    // Step 1: Insta No
+    btnInstaNo.addEventListener('click', () => {
+        if (!isNameValid()) return;
+        // Skip follow prompt, go straight to contact check
+        showStep(stepNameInsta, stepContactCheck);
+    });
+
+    // Step 1b: Insta Follow Done
+    btnInstaFollowDone.addEventListener('click', () => {
+        showStep(stepInstaFollow, stepContactCheck);
+    });
+
+    // Step 2: Contact Yes
+    btnContactYes.addEventListener('click', () => {
+        showStep(stepContactCheck, mainFormWrapper);
+    });
+
+    // Step 2: Contact No
+    btnContactNo.addEventListener('click', () => {
+        showStep(stepContactCheck, stepSaveContact);
+    });
+
+    // Step 2b: Contact Saved Done
+    btnContactSavedDone.addEventListener('click', () => {
+        showStep(stepSaveContact, mainFormWrapper);
+    });
 
     // Handle form submission
     form.addEventListener('submit', async (e) => {
@@ -62,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Configure WhatsApp Button
                 waJoinBtn.onclick = () => {
                     const waNumber = "917994219772";
-                    const message = `Hello, I just submitted a Pet Adoption form!\n\n*Name:* ${name}\n*Place:* ${place}\n*Contact:* ${contact}\n*State:* ${stateEntry}\n*Interested in:* ${selectedPets}`;
+                    const message = `Hello, I just submitted a Pet Adoption form and would like to join the free WhatsApp group!\n\n*Name:* ${name}\n*Place:* ${place}\n*Contact:* ${contact}\n*State:* ${stateEntry}\n*Interested in:* ${selectedPets}`;
                     const whatsappUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
                     window.open(whatsappUrl, '_blank');
                     waModal.classList.add('hidden');
@@ -83,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Configure WhatsApp Button
             waJoinBtn.onclick = () => {
                 const waNumber = "917994219772";
-                const message = `Hello, I just submitted a Pet Adoption form!\n\n*Name:* ${name}\n*Place:* ${place}\n*Contact:* ${contact}\n*State:* ${stateEntry}\n*Interested in:* ${selectedPets}`;
+                const message = `Hello, I just submitted a Pet Adoption form and would like to join the free WhatsApp group!\n\n*Name:* ${name}\n*Place:* ${place}\n*Contact:* ${contact}\n*State:* ${stateEntry}\n*Interested in:* ${selectedPets}`;
                 const whatsappUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
                 window.open(whatsappUrl, '_blank');
                 waModal.classList.add('hidden');
